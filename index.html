@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voxentix</title>
+<meta name="claude:search" content="Página web de una agencia que crea agentes de voz con inteligencia artificial para negocios. Muestra un título, tres servicios y un botón de contacto que lleva a un formulario. Diseño de una sola página con fondo azul marino, textos en blanco y una onda de voz ilustrada, al estilo de una landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1a3f;--deep:#06112b;--ink:#fff;--soft:#c9d4ef;--acc:#4fd1c5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:22px}
+.logo{font-weight:800;font-size:22px;text-decoration:none}
+.logo span{color:var(--acc)}
+.btn{display:inline-block;background:var(--acc);color:var(--deep);font-weight:800;text-decoration:none;border:0;border-radius:999px;padding:14px 28px;font-size:16px;cursor:pointer;min-height:48px;font-family:inherit}
+.btn:hover{background:#fff}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);padding:10px 20px;min-height:44px}
+.ghost:hover{background:#fff;color:var(--deep)}
+header{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:clamp(40px,8vw,90px)}
+h1{font-size:clamp(36px,5.5vw,56px);line-height:1.05;margin:0 0 20px;font-weight:800}
+header p{color:var(--soft);font-size:19px;max-width:34em;margin:0 0 32px}
+.wave{width:100%;height:auto;display:block}
+.wave rect{fill:var(--acc);transform-box:fill-box;transform-origin:center;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scaleY(.45)}}
+@media(prefers-reduced-motion:reduce){.wave rect{animation:none}html{scroll-behavior:auto}}
+section{padding-block:clamp(56px,8vw,96px)}
+.svc{background:var(--deep)}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
+.card{background:rgba(255,255,255,.05);border-radius:18px;padding:30px}
+.card svg{width:44px;height:44px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
+.card h3{margin:0 0 8px;font-size:21px}
+.card p{margin:0;color:var(--soft)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.contact p{color:var(--soft);margin:0 0 24px}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:15px}
+input,textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;margin-top:6px}
+textarea{min-height:110px;resize:vertical}
+#ok{color:var(--acc);font-weight:600;min-height:1.6em;margin:0}
+footer{border-top:1px solid rgba(255,255,255,.12);padding-block:24px;color:var(--soft);font-size:14px}
+@media(max-width:760px){header,.contact{grid-template-columns:minmax(0,1fr)}header svg{max-width:420px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#">Voxen<span>tix</span></a>
+    <a class="btn ghost" href="#contacto">Contacto</a>
+  </nav>
+  <header>
+    <div>
+      <h1>Agentes de voz con IA que atienden a tus clientes 24/7</h1>
+      <p>En Voxentix diseñamos asistentes de voz que responden llamadas, agendan citas y resuelven dudas con la naturalidad de una persona, para que tu negocio no pierda ni una oportunidad.</p>
+      <a class="btn" href="#contacto">Hablemos de tu proyecto</a>
+    </div>
+    <svg class="wave" viewBox="0 0 420 260" role="img" aria-label="Onda de voz animada">
+      <circle cx="210" cy="130" r="125" fill="rgba(255,255,255,.04)"/>
+      <circle cx="210" cy="130" r="90" fill="rgba(255,255,255,.05)"/>
+    </svg>
+  </header>
+</div>
+
+<section class="svc" id="servicios">
+  <div class="wrap">
+    <h2>Nuestros servicios</h2>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap contact">
+    <div>
+      <h2>¿Listo para darle voz a tu negocio?</h2>
+      <p>Cuéntanos qué necesitas y te proponemos un agente de voz a medida.</p>
+    </div>
+    <form id="f">
+      <label>Nombre<input id="n" name="n" required autocomplete="name"></label>
+      <label>Correo electrónico<input id="e" name="e" type="email" required autocomplete="email"></label>
+      <label>¿En qué te ayudamos?<textarea id="m" name="m"></textarea></label>
+      <button class="btn" type="submit">Enviar mensaje</button>
+      <p id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 Voxentix · Agentes de voz con IA para negocios</div></footer>
+
+<script>
+{
+  const svc=[
+    ['Recepcionista virtual','Un agente que contesta cada llamada, filtra consultas y transfiere al equipo adecuado, a cualquier hora.','<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'],
+    ['Reservas y citas','Agenda, confirma y reprograma citas por voz, sincronizado con tu calendario y sin esperas.','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M9 16l2 2 4-4"/>'],
+    ['Ventas y seguimiento','Llamadas salientes para calificar clientes potenciales, recordar pagos y recoger opiniones.','<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>']
+  ];
+  document.getElementById('grid').innerHTML=svc.map(([t,d,i])=>`<div class="card"><svg viewBox="0 0 24 24">${i}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const svg=document.querySelector('.wave'),hs=[30,60,95,140,110,170,120,80,150,100,60,40,20];
+  svg.insertAdjacentHTML('beforeend',hs.map((h,k)=>`<rect x="${78+k*21}" y="${130-h/2}" width="11" height="${h}" rx="5.5" style="animation-delay:${k*.09}s"/>`).join(''));
+
+  document.getElementById('f').addEventListener('submit',ev=>{
+    ev.preventDefault();
+    document.getElementById('ok').textContent='Gracias. Este formulario es de ejemplo y aún no está conectado a un correo.';
+  });
+}
+</script>
+</body>
+</html>
